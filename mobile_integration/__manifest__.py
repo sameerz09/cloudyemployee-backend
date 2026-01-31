@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "mobile_integration",
+    'author': "Abdelaziz",
+    'depends': ['base','muk_rest','hr','calendar','custom_google_integration','product_material_types'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/user_management_views.xml',
+        'views/partner_extension_views.xml',
+        'views/menus.xml',
+        'data/api_login.xml',
+        'data/api_sales_consultant_events.xml',
+        'data/api_update_calendar_event.xml',
+        'data/api_get_static_selection_fields_data.xml',
+        'data/api_create_desgin.xml',
+        'data/api_get_designs.xml',
+        'data/api_create_project.xml',
+        'data/api_create_designlinktodesign.xml',
+        'data/api_choose_design_link.xml',
+        'data/get_all_product_categories_endpoint.xml',
+        'data/api_create_sale_order_quotation.xml',
+        'data/api_get_clients.xml',
+        'data/api_get_sale_order_quotations.xml',
+        'data/api_get_suppliers.xml',
+        'data/api_get_pending_costing_rfqs.xml',
+        'data/api_submit_costing_calculation.xml',
+        'data/api_update_sale_order_price.xml',
+        'data/api_confirm_sale_order_quotation.xml',
+        'data/api_create_invoice.xml',
+        'data/api_get_user_companies.xml',
+        'data/api_get_costing_history.xml',
+        'wizard/firebase_notification_wizard_views.xml'
+    ],
+    'installable': True,
+    'application': True,
+}
+

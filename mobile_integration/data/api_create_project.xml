@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="create_project_endpoint" model="muk_rest.endpoint">
+            <field name="name">Create Project</field>
+            <field name="endpoint">post/create_project</field>
+            <field name="model_id" ref="mobile_integration.model_user_management"/>
+            <field name="method">POST</field>
+            <field name="state">code</field>
+            <field name="eval_sudo" eval="True"/>
+            <field name="protected" eval="False"/>
+            <field name="active" eval="True"/>
+            <field name="logging" eval="False"/>
+            <field name="code">
+                response = model.create_project(params, headers)
+            </field>
+            <field name="docs_parameters">
+                [
+                    {"name": "client_key", "in": "query", "description": "Client key for authentication", "schema": {"type": "string"}},
+                    {"name": "client_secret", "in": "query", "description": "Client secret for authentication", "schema": {"type": "string"}},
+                    {"name": "calendar_event_id", "in": "query", "description": "ID of the calendar event", "schema": {"type": "integer"}},
+                    {"name": "customer_name", "in": "query", "description": "Customer Name", "schema": {"type": "string"}},
+                    {"name": "name", "in": "query", "description": "Project Name", "schema": {"type": "string"}},
+                    {"name": "phone", "in": "query", "description": "Phone", "schema": {"type": "string"}},
+                    {"name": "email", "in": "query", "description": "Email", "schema": {"type": "string"}},
+                    {"name": "street_address", "in": "query", "description": "Street Address", "schema": {"type": "text"}},
+                    {"name": "city", "in": "query", "description": "City", "schema": {"type": "string"}},
+                    {"name": "state", "in": "query", "description": "State", "schema": {"type": "string"}},
+                    {"name": "zip_code", "in": "query", "description": "Zip Code", "schema": {"type": "string"}},
+                    {"name": "reroof", "in": "query", "description": "Reroof", "schema": {"type": "string"}},
+                    {"name": "mount", "in": "query", "description": "Mount", "schema": {"type": "string"}},
+                    {"name": "hoa", "in": "query", "description": "HOA", "schema": {"type": "string"}},
+                    {"name": "gated_access", "in": "query", "description": "Gated Access", "schema": {"type": "string"}},
+                    {"name": "battery", "in": "query", "description": "Battery", "schema": {"type": "string"}},
+                    {"name": "utility_bill_holder", "in": "query", "description": "Utility Bill Holder", "schema": {"type": "string"}},
+                    {"name": "provider", "in": "query", "description": "Provider", "schema": {"type": "string"}},
+                    {"name": "finance_type", "in": "query", "description": "Finance Type", "schema": {"type": "string"}},
+                    {"name": "installer", "in": "query", "description": "Installer", "schema": {"type": "string"}},
+                    {"name": "lead_origin", "in": "query", "description": "Lead Origin", "schema": {"type": "string"}},
+                    {"name": "requested_site_survey_date", "in": "query", "description": "Requested Site Survey Date", "schema": {"type": "string"}},
+                    {"name": "custom_ss_times", "in": "query", "description": "Custom SS Times", "schema": {"type": "string"}},
+                    {"name": "notes", "in": "query", "description": "Notes", "schema": {"type": "string"}},
+                    {"name": "special_request", "in": "query", "description": "Special Request", "schema": {"type": "string"}},
+                    {"name": "system_size", "in": "query", "description": "System Size", "schema": {"type": "float"}},
+                    {"name": "usage_files", "in": "formData", "description": "Usage Files", "schema": {"type": "file"}},
+                    {"name": "additional_files", "in": "formData", "description": "Additional Files", "schema": {"type": "file"}}
+                ]
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Wizard View -->
+        <record id="view_firebase_notification_wizard" model="ir.ui.view">
+            <field name="name">firebase.notification.wizard.form</field>
+            <field name="model">firebase.notification.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Send Firebase Notification">
+                    <sheet>
+                        <group>
+                            <field name="message"/>
+                        </group>
+                        <footer>
+                            <button name="action_send_notification" type="object"
+                                    string="Send" class="oe_highlight"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to Open the Wizard -->
+        <record id="action_firebase_notification_wizard" model="ir.actions.act_window">
+            <field name="name">Send Firebase Notification</field>
+            <field name="res_model">firebase.notification.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_firebase_notification_wizard"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

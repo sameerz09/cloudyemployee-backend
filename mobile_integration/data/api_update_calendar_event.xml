@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="update_calendar_event_endpoint" model="muk_rest.endpoint">
+            <field name="name">Update Calendar Event</field>
+            <field name="endpoint">post/update_calendar_event</field>
+            <field name="model_id" ref="mobile_integration.model_user_management"/>
+            <field name="method">POST</field>
+            <field name="state">code</field>
+            <field name="eval_sudo" eval="True"/>
+            <field name="protected" eval="False"/>
+            <field name="active" eval="True"/>
+            <field name="logging" eval="False"/>
+            <field name="code">
+                response = model.update_calendar_event(params, headers)
+            </field>
+            <field name="docs_parameters">[{
+                "name": "client_key",
+                "in": "query",
+                "description": "Client key for authentication",
+                "schema": {"type": "string"}
+                }, {
+                "name": "client_secret",
+                "in": "query",
+                "description": "Client secret for authentication",
+                "schema": {"type": "string"}
+                }, {
+                "name": "calendar_event_id",
+                "in": "query",
+                "description": "ID of the calendar event to update",
+                "schema": {"type": "integer"}
+                }, {
+                "name": "sales_consultant_notes",
+                "in": "query",
+                "description": "Notes from the sales consultant",
+                "schema": {"type": "string"}
+                }, {
+                "name": "appointment_outcome",
+                "in": "query",
+                "description": "Appointment outcome (technical name of selection)",
+                "schema": {"type": "string"},
+                "enum": [
+                    "signed",
+                    "presented_follow_up",
+                    "presented_not_interested",
+                    "turned_away",
+                    "credit_fail",
+                    "rescheduled",
+                    "no_show_dark_door",
+                    "not_able_to_make_it",
+                    "disqualified"
+                ]
+                }, {
+                "name": "file",
+                "in": "query",
+                "description": "Base64-encoded audio file",
+                "schema": {"type": "string"}
+                }, {
+                "name": "duration",
+                "in": "query",
+                "description": "Duration of the audio file (string format)",
+                "schema": {"type": "string"}
+                }]
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_user_management,User Management,model_user_management,base.group_user,1,1,1,1
+access_firebase_notification,Access Firebase Notification,model_firebase_notification,base.group_user,1,1,1,1
+access_firebase_notification_wizard,Access Firebase Notification Wizard,model_firebase_notification_wizard,base.group_user,1,1,1,1

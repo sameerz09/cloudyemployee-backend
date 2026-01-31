@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="get_costing_history_endpoint" model="muk_rest.endpoint">
+            <field name="name">Get Costing History</field>
+            <field name="endpoint">get/costing_history</field>
+            <field name="model_id" ref="mobile_integration.model_user_management"/>
+            <field name="method">GET</field>
+            <field name="state">code</field>
+            <field name="eval_sudo" eval="True"/>
+            <field name="protected" eval="False"/>
+            <field name="active" eval="True"/>
+            <field name="logging" eval="False"/>
+            <field name="code">
+                response = model.get_costing_history(params, headers)
+            </field>
+            <field name="docs_parameters">[{
+                "name": "client_key",
+                "in": "query",
+                "description": "Client key for authentication",
+                "schema": {"type": "string"}
+                }, {
+                "name": "client_secret",
+                "in": "query",
+                "description": "Client secret for authentication",
+                "schema": {"type": "string"}
+                }, {
+                "name": "status",
+                "in": "query",
+                "description": "Filter by costing status: approved, submitted, completed, or all (optional)",
+                "schema": {"type": "string"}
+                }]
+            </field>
+        </record>
+    </data>
+</odoo>
+

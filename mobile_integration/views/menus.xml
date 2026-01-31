@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Main Menu -->
+        <menuitem id="menu_mobile_integration_root" name="Mobile Integration" sequence="1" web_icon="mobile_integration,static/description/icon.png" groups="base.group_system"/>
+
+        <!-- Sub Menu: User Management -->
+        <menuitem id="menu_user_management" name="User Management"
+                  parent="menu_mobile_integration_root"
+                  action="action_user_management"/>
+
+
+    </data>
+</odoo>

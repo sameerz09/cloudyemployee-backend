@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Extend Partner Form View to add Related Companies field -->
+        <record id="view_partner_form_extension" model="ir.ui.view">
+            <field name="name">res.partner.form.extension</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <!-- Add Related Companies field in the Sales & Purchase tab or in a new tab -->
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="related_company_ids" widget="many2many_tags" 
+                           options="{'no_create': True}"
+                           string="Related Companies"
+                           help="Companies that this partner is associated with. Partners can be used in sale orders for these companies."/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
+

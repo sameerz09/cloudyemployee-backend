@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- List View -->
+        <record id="view_user_management_list" model="ir.ui.view">
+            <field name="name">user.management.list</field>
+            <field name="model">user.management</field>
+            <field name="arch" type="xml">
+                <list string="User Management">
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="mobile"/>
+                    <field name="role"/>
+                    <field name="mobile_token"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_user_management_form" model="ir.ui.view">
+            <field name="name">user.management.form</field>
+            <field name="model">user.management</field>
+            <field name="arch" type="xml">
+                <form string="User Management">
+                     <header>
+                        <button name="action_open_firebase_wizard" type="object"
+                                string="Send Firebase Notification" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="mobile"/>
+                            <field name="password"/>
+                            <field name="role" widget="radio" options="{'horizontal': true}"/>
+                           <field name="mobile_token"/>
+                           <field name="employee_id"/>
+                           <field name="contract_id"/>
+                           <field name="related_company_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to Open the User Management Menu -->
+        <record id="action_user_management" model="ir.actions.act_window">
+            <field name="name">User Management</field>
+            <field name="res_model">user.management</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

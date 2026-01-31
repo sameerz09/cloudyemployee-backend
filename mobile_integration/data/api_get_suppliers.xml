@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="get_suppliers_endpoint" model="muk_rest.endpoint">
+            <field name="name">Get Suppliers</field>
+            <field name="endpoint">get/suppliers</field>
+            <field name="model_id" ref="mobile_integration.model_user_management"/>
+            <field name="method">GET</field>
+            <field name="state">code</field>
+            <field name="eval_sudo" eval="True"/>
+            <field name="protected" eval="False"/>
+            <field name="active" eval="True"/>
+            <field name="logging" eval="False"/>
+            <field name="code">
+                response = model.get_suppliers(params, headers)
+            </field>
+            <field name="docs_parameters">[{
+                "name": "client_key",
+                "in": "query",
+                "description": "Client key for authentication",
+                "schema": {"type": "string"},
+                "required": true
+                }, {
+                "name": "client_secret",
+                "in": "query",
+                "description": "Client secret for authentication",
+                "schema": {"type": "string"},
+                "required": true
+                }, {
+                "name": "search",
+                "in": "query",
+                "description": "Search term to filter suppliers by name",
+                "schema": {"type": "string"}
+                }, {
+                "name": "category",
+                "in": "query",
+                "description": "Filter suppliers by category name (e.g., 'shipping')",
+                "schema": {"type": "string"}
+                }]
+            </field>
+        </record>
+    </data>
+</odoo>
+
